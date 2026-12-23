@@ -104,8 +104,9 @@ export const projects: Project[] = [
         src: "/work/wyze-store.jpg",
         width: 1400,
         height: 700,
-        alt: "Wyze store home page showing smart home cameras",
-        caption: "wyze.com, the store whose kits this system keeps in stock",
+        alt: "Wyze Bundles collection page with home security starter kits",
+        caption:
+          "The bundles collection on wyze.com, the kits this system keeps in stock",
       },
     ],
     liveLink: { href: "https://www.wyze.com", label: "Visit wyze.com" },

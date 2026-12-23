@@ -3,4 +3,4 @@
  * preview links. Update this to the live URL after the first production
  * deploy, then redeploy.
  */
-export const siteUrl = "https://portfolio-marc-822f.vercel.app";
+export const siteUrl = "https://portfolio-neon-chi-k2bn3oyo0q.vercel.app";

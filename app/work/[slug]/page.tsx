@@ -173,9 +173,7 @@ function CaseVisual({ project }: { project: Project }) {
       <div className="flex justify-center">
         {project.id === "wyze" ? <WyzeDemo /> : <OmniDemo />}
       </div>
-      <p className="pt-5 text-base text-muted">
-        Simplified demo with sample data
-      </p>
+      <p className="pt-5 text-base">Simplified demo with sample data</p>
     </div>
   );
 }

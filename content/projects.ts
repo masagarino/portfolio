@@ -1,5 +1,15 @@
 export type ProjectId = "soulstice" | "wyze" | "omni" | "yourplanna";
 
+export type Visual = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  /** Rendered in a phone frame. */
+  phone?: boolean;
+};
+
 export type Project = {
   id: ProjectId;
   name: string;
@@ -22,6 +32,8 @@ export type Project = {
   role: string;
   builtWith: string;
   status: string;
+  /** Figures shown below the case study text. */
+  visuals: Visual[];
   liveLink?: { href: string; label: string };
 };
 
@@ -43,6 +55,31 @@ export const projects: Project[] = [
     role: "Shopify developer, freelance",
     builtWith: "Hydrogen, React, GraphQL, Storefront API",
     status: "Shipped",
+    visuals: [
+      {
+        src: "/work/soulstice-waitlist.jpg",
+        width: 886,
+        height: 482,
+        alt: "Soulstice launch page with a waitlist sign-up",
+        caption: "The launch page collected waitlist sign-ups",
+      },
+      {
+        src: "/work/soulstice-mobile.jpg",
+        width: 397,
+        height: 801,
+        alt: "Soulstice home page on a phone",
+        caption: "Home page on a phone",
+        phone: true,
+      },
+      {
+        src: "/work/soulstice-store.jpg",
+        width: 1400,
+        height: 700,
+        alt: "Soulstice home page with the product range and brand photography",
+        caption: "The live store at soulstice.com",
+      },
+    ],
+    liveLink: { href: "https://soulstice.com", label: "Visit soulstice.com" },
   },
   {
     id: "wyze",
@@ -62,6 +99,16 @@ export const projects: Project[] = [
     builtWith:
       "Admin API, GraphQL, Inventory Levels API, webhooks, Shopify Flow, Functions, metafields, custom Node app",
     status: "Shipped",
+    visuals: [
+      {
+        src: "/work/wyze-store.jpg",
+        width: 1400,
+        height: 700,
+        alt: "Wyze store home page showing smart home cameras",
+        caption: "wyze.com, the store whose kits this system keeps in stock",
+      },
+    ],
+    liveLink: { href: "https://www.wyze.com", label: "Visit wyze.com" },
   },
   {
     id: "omni",
@@ -80,6 +127,16 @@ export const projects: Project[] = [
     role: "AI automation engineer, contract",
     builtWith: "TypeScript, Next.js, Vercel",
     status: "Ongoing, since April 2026",
+    visuals: [
+      {
+        src: "/work/omni-store.jpg",
+        width: 1400,
+        height: 700,
+        alt: "Omnibooth store home page showing office pods in a workspace",
+        caption: "omnibooth.com, one of the group’s stores the agents support",
+      },
+    ],
+    liveLink: { href: "https://www.omnibooth.com", label: "Visit omnibooth.com" },
   },
   {
     id: "yourplanna",
@@ -98,6 +155,7 @@ export const projects: Project[] = [
     role: "Full-stack engineer, contract",
     builtWith: "Python, Django, Next.js, Stripe",
     status: "Live",
+    visuals: [],
     liveLink: { href: "https://yourplanna.com.au", label: "Visit yourplanna.com.au" },
   },
 ];

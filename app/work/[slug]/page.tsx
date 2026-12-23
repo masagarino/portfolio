@@ -92,34 +92,36 @@ export default async function CaseStudyPage({ params }: Props) {
           </dl>
         </div>
 
-        {project.id === "soulstice" && (
+        {project.visuals.length > 0 && (
           <div className="flex flex-wrap items-start gap-7 pt-[clamp(48px,6vw,88px)]">
-            <figure className="min-w-0 flex-[999_1_560px]">
-              <Image
-                src="/work/soulstice-waitlist.jpg"
-                alt="Soulstice launch page with a waitlist sign-up"
-                width={886}
-                height={482}
-                sizes="(max-width: 1023px) 90vw, 60vw"
-                className="block h-auto w-full rounded-md"
-              />
-              <figcaption className="pt-2.5 text-base text-muted">
-                The launch page collected waitlist sign-ups
-              </figcaption>
-            </figure>
-            <figure className="max-w-[300px] flex-[1_1_240px]">
-              <Image
-                src="/work/soulstice-mobile.jpg"
-                alt="Soulstice home page on a phone"
-                width={397}
-                height={801}
-                sizes="25vw"
-                className="box-border block h-auto w-full rounded-2xl border-[5px] border-ink"
-              />
-              <figcaption className="pt-2.5 text-base text-muted">
-                Home page on a phone
-              </figcaption>
-            </figure>
+            {project.visuals.map((visual) => (
+              <figure
+                key={visual.src}
+                className={
+                  visual.phone
+                    ? "max-w-[300px] flex-[1_1_240px]"
+                    : "min-w-0 flex-[999_1_560px]"
+                }
+              >
+                <Image
+                  src={visual.src}
+                  alt={visual.alt}
+                  width={visual.width}
+                  height={visual.height}
+                  sizes={
+                    visual.phone ? "25vw" : "(max-width: 1023px) 90vw, 60vw"
+                  }
+                  className={
+                    visual.phone
+                      ? "box-border block h-auto w-full rounded-2xl border-[5px] border-ink"
+                      : "block h-auto w-full rounded-md"
+                  }
+                />
+                <figcaption className="pt-2.5 text-base text-muted">
+                  {visual.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         )}
       </main>
